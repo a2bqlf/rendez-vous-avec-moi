@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Une invitation ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff6b9d,#ff8fab,#ffc2d1);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.card{
+width:100%;
+max-width:420px;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(10px);
+border-radius:25px;
+padding:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+animation:fade .8s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+text-align:center;
+color:#ff3366;
+margin-bottom:10px;
+font-size:30px;
+}
+
+p{
+text-align:center;
+color:#555;
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-top:18px;
+margin-bottom:8px;
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+border-radius:14px;
+border:1px solid #ddd;
+font-size:16px;
+}
+
+textarea{
+height:90px;
+resize:none;
+}
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:18px;
+margin-top:20px;
+cursor:pointer;
+transition:.3s;
+}
+
+.accept{
+background:#ff3366;
+color:white;
+}
+
+.accept:hover{
+transform:scale(1.03);
+}
+
+.success{
+display:none;
+text-align:center;
+margin-top:20px;
+padding:20px;
+background:#ffe6ef;
+border-radius:18px;
+}
+
+.big{
+font-size:55px;
+animation:heart 1s infinite;
+}
+
+@keyframes heart{
+50%{transform:scale(1.2);}
+}
+</style>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="text/javascript">
+(function(){
+  emailjs.init({
+    publicKey: "oQ4x4x7b14HVLRa28",
+  });
+})();
+</script>
+
+</head>
+<body>
+
+<div class="card">
+
+<h1>❤️ Une petite invitation ❤️</h1>
+
+<p>J'aimerais passer un moment avec toi 😊</p>
+
+<form id="form">
+
+<label>📅 Choisis une date</label>
+<input type="date" required id="date">
+
+<label>🕒 Choisis une heure</label>
+<input type="time" required id="heure">
+
+<label>🍽️ Quel repas te ferait plaisir ?</label>
+
+<select id="repas" required>
+
+<option value="">Choisir...</option>
+
+<option>🍝 Italien</option>
+
+<option>🍣 Sushi</option>
+
+<option>🍕 Pizza</option>
+
+<option>🍔 Burger</option>
+
+<option>🥩 Grill</option>
+
+<option>🌮 Mexicain</option>
+
+<option>🥗 Healthy</option>
+
+<option>🥟 Chinois</option>
+
+<option>🍜 Japonais</option>
+
+<option>✨ Surprise</option>
+
+</select>
+
+<label>💬 Un petit mot ?</label>
+
+<textarea id="message" placeholder="Tu peux écrire un petit message..."></textarea>
+
+<button class="accept">
+❤️ J'accepte le rendez-vous
+</button>
+
+</form>
+
+<div class="success" id="success">
+
+<div class="big">❤️</div>
+
+<h2>Merci !</h2>
+
+<p id="resume"></p>
+
+</div>
+
+</div>
+
+<script>
+
+document.getElementById("form").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const date=document.getElementById("date").value;
+const heure=document.getElementById("heure").value;
+const repas=document.getElementById("repas").value;
+const msg=document.getElementById("message").value;
+
+document.getElementById("form").style.display="none";
+
+document.getElementById("success").style.display="block";
+
+document.getElementById("resume").innerHTML=
+`
+Notre rendez-vous est prévu le <b>${date}</b><br><br>
+à <b>${heure}</b>.<br><br>
+
+Repas choisi : <b>${repas}</b><br><br>
+
+${msg ? "💌 "+msg : ""}
+`;
+
+emailjs.send("service_0bn9svr", "modèle_y4vweab", {
+  date: date,
+  heure: heure,
+  repas: repas,
+  message: msg
+})
+.then(function(){
+  console.log("Email envoyé avec succès");
+})
+.catch(function(error){
+  console.error("Erreur d'envoi :", error);
+});
+
+});
+
+</script>
+
+</body>
+</html>
